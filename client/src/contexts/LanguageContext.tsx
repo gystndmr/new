@@ -288,7 +288,7 @@ const translations: Record<string, Record<string, string>> = {
     'payment.dev.description': 'Payment system ready for production deployment. DNS limitation in development.',
     'payment.error.title': 'Payment Error',
     'payment.dev.ready': 'Production System Ready!',
-    'payment.dev.dns.limitation': 'The payment system is fully configured for production deployment. DNS limitation prevents connection to GPay API in development environment.',
+    'payment.dev.dns.limitation': 'The payment system is fully configured for production deployment. DNS limitation prevents connection to Tazapay API in development environment.',
     'payment.error.generic': 'An error occurred during payment processing.',
     'payment.system.status': 'System Status',
     'payment.gateway': 'Payment Gateway', 
@@ -376,8 +376,6 @@ const translations: Record<string, Record<string, string>> = {
     'form.payment.processing.document.fee': 'Processing & Document Fee',
     'form.payment.processing.fee': 'Processing Fee',
     'form.payment.total.amount': 'Total Amount',
-    'form.payment.secure.title': 'Secure Payment',
-    'form.payment.secure.description': 'You will be redirected to our secure payment partner (GPay) to complete your payment. You will only need to enter your card details once on their secure platform.',
     'form.payment.summary.title': 'Payment Summary',
     
     // Navigation
@@ -648,7 +646,7 @@ const translations: Record<string, Record<string, string>> = {
     'payment.dev.description': 'Ödeme sistemi üretim dağıtımı için hazır. Geliştirmede DNS sınırlaması.',
     'payment.error.title': 'Ödeme Hatası',
     'payment.dev.ready': 'Üretim Sistemi Hazır!',
-    'payment.dev.dns.limitation': 'Ödeme sistemi üretim dağıtımı için tamamen yapılandırıldı. DNS sınırlaması geliştirme ortamında GPay API\'ye bağlantıyı engelliyor.',
+    'payment.dev.dns.limitation': 'Ödeme sistemi üretim dağıtımı için tamamen yapılandırıldı. DNS sınırlaması geliştirme ortamında Tazapay API\'ye bağlantıyı engelliyor.',
     'payment.error.generic': 'Ödeme işlemi sırasında bir hata oluştu.',
     'payment.system.status': 'Sistem Durumu',
     'payment.gateway': 'Ödeme Ağ Geçidi',
@@ -719,8 +717,6 @@ const translations: Record<string, Record<string, string>> = {
     'form.payment.processing.document.fee': 'İşlem ve Belge Ücreti',
     'form.payment.processing.fee': 'İşlem Ücreti',
     'form.payment.total.amount': 'Toplam Tutar',
-    'form.payment.secure.title': 'Güvenli Ödeme',
-    'form.payment.secure.description': 'Ödemenizi tamamlamak için güvenli ödeme ortağımıza (GPay) yönlendirileceksiniz. Kart bilgilerinizi yalnızca güvenli platformlarında bir kez girmeniz yeterli.',
     'form.payment.summary.title': 'Ödeme Özeti',
     
     // Navigation
@@ -993,8 +989,6 @@ const translations: Record<string, Record<string, string>> = {
     'form.payment.processing.document.fee': 'Frais de Traitement et Document',
     'form.payment.processing.fee': 'Frais de Traitement',
     'form.payment.total.amount': 'Montant Total',
-    'form.payment.secure.title': 'Paiement Sécurisé',
-    'form.payment.secure.description': 'Vous serez redirigé vers notre partenaire de paiement sécurisé (GPay) pour finaliser votre paiement. Vous devrez saisir vos données de carte une seule fois sur leur plateforme sécurisée.',
     'form.payment.summary.title': 'Résumé du Paiement',
     
     // Navigation
@@ -1260,8 +1254,6 @@ const translations: Record<string, Record<string, string>> = {
     'form.payment.processing.document.fee': 'Bearbeitungs- und Dokumentgebühr',
     'form.payment.processing.fee': 'Bearbeitungsgebühr',
     'form.payment.total.amount': 'Gesamtbetrag',
-    'form.payment.secure.title': 'Sichere Zahlung',
-    'form.payment.secure.description': 'Sie werden zu unserem sicheren Zahlungspartner (GPay) weitergeleitet, um Ihre Zahlung abzuschließen. Sie müssen Ihre Kartendaten nur einmal auf ihrer sicheren Plattform eingeben.',
     'form.payment.summary.title': 'Zahlungsübersicht',
     
     // Navigation
@@ -1527,8 +1519,6 @@ const translations: Record<string, Record<string, string>> = {
     'form.payment.processing.document.fee': 'Tarifa de Procesamiento y Documento',
     'form.payment.processing.fee': 'Tarifa de Procesamiento',
     'form.payment.total.amount': 'Importe Total',
-    'form.payment.secure.title': 'Pago Seguro',
-    'form.payment.secure.description': 'Será redirigido a nuestro socio de pago seguro (GPay) para completar su pago. Solo necesitará ingresar los detalles de su tarjeta una vez en su plataforma segura.',
     'form.payment.summary.title': 'Resumen del Pago',
     
     // Navigation
@@ -1794,8 +1784,6 @@ const translations: Record<string, Record<string, string>> = {
     'form.payment.processing.document.fee': 'رسوم المعالجة والوثيقة',
     'form.payment.processing.fee': 'رسوم المعالجة',
     'form.payment.total.amount': 'المبلغ الإجمالي',
-    'form.payment.secure.title': 'دفع آمن',
-    'form.payment.secure.description': 'ستتم إعادة توجيهك إلى شريك الدفع الآمن (GPay) لإكمال دفعتك. ستحتاج فقط إلى إدخال تفاصيل بطاقتك مرة واحدة على منصتهم الآمنة.',
     'form.payment.summary.title': 'ملخص الدفع',
     
     // Navigation
