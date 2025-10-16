@@ -10,6 +10,7 @@ if (process.env.NODE_ENV !== "production") {
   log = viteModule.log;
 }
 import { ChatManager } from "./websocket";
+import { registerTazapayRoutes } from "./tazapay/tazapayRoutes";
 
 const app = express();
 app.set("trust proxy", true); // Enable trust proxy for Cloudflare/proxy IP detection
@@ -63,6 +64,9 @@ app.use((req, res, next) => {
 });
 
 (async () => {
+  // Register Tazapay payment routes
+  registerTazapayRoutes(app);
+
   const server = await registerRoutes(app);
 
   app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {

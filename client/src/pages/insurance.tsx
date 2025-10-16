@@ -12,7 +12,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Shield, CheckCircle, Calendar, MapPin, Star, Crown } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
-import { PaytriotPaymentModal } from "@/components/paytriot-payment-modal";
 import teamPhoto from "@/assets/team-photo-new.png";
 import type { InsuranceProduct } from "@shared/schema";
 
@@ -1003,38 +1002,6 @@ import type { InsuranceProduct } from "@shared/schema";
       </main>
 
       <Footer />
-      
-      {/* Paytriot Payment Modal */}
-      {pendingPaymentData && (
-        <PaytriotPaymentModal
-          isOpen={isPaymentModalOpen}
-          onClose={() => {
-            setIsPaymentModalOpen(false);
-            setPendingPaymentData(null);
-          }}
-          applicationNumber={pendingPaymentData.applicationNumber}
-          amount={parseFloat(pendingPaymentData.totalAmount || selectedProduct?.price || "0")}
-          customerName={`${applicationData.firstName} ${applicationData.lastName}`}
-          customerEmail={applicationData.email}
-          customerPhone={applicationData.phone}
-          onSuccess={(xref) => {
-            setIsPaymentModalOpen(false);
-            setPendingPaymentData(null);
-            toast({
-              title: "Payment Successful!",
-              description: `Your payment has been processed. Transaction ID: ${xref}`,
-            });
-            window.location.href = "/";
-          }}
-          onError={(error) => {
-            toast({
-              title: "Payment Failed",
-              description: error,
-              variant: "destructive",
-            });
-          }}
-        />
-      )}
     </div>
   );
 }
