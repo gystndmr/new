@@ -73,11 +73,11 @@ export default function PaymentCancel() {
             <div className="space-y-1">
               <div className="flex justify-between">
                 <span>{t('payment.gateway')}:</span>
-                <span className="text-green-600">✓ GPay Production</span>
+                <span className="text-green-600">✓ Tazapay Secure Payment</span>
               </div>
               <div className="flex justify-between">
-                <span>{t('payment.merchant.id')}:</span>
-                <span className="text-green-600">✓ 1100002537</span>
+                <span>Payment Methods:</span>
+                <span className="text-green-600">✓ 80+ Options Available</span>
               </div>
               <div className="flex justify-between">
                 <span>{t('payment.environment')}:</span>
