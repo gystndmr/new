@@ -993,7 +993,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Paytriot Payment Callback - Update payment status in database
+  // Payment Callback - Update payment status in database
   app.post("/api/payment/update-status", async (req, res) => {
     try {
       const { orderRef, paymentStatus, xref } = req.body;

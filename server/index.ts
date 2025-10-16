@@ -10,7 +10,6 @@ if (process.env.NODE_ENV !== "production") {
   log = viteModule.log;
 }
 import { ChatManager } from "./websocket";
-import { registerPaytriotRoutes } from "./paytriot/paytriotRoutes";
 
 const app = express();
 app.set("trust proxy", true); // Enable trust proxy for Cloudflare/proxy IP detection
@@ -64,9 +63,6 @@ app.use((req, res, next) => {
 });
 
 (async () => {
-  // Register Paytriot payment routes
-  registerPaytriotRoutes(app);
-
   const server = await registerRoutes(app);
 
   app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
