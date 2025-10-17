@@ -1,264 +1,292 @@
 # 🇹🇷 Turkey E-Visa Application System
 
-Complete web application for processing Turkey e-visa applications with integrated payment gateway and admin management.
+Modern, full-stack web uygulaması - Türkiye elektronik vize başvuru sistemi. Tazapay ödeme entegrasyonu, sigorta satış sistemi ve canlı destek ile tam özellikli çözüm.
 
-## ✨ Features
+## 🎯 Özellikler
 
-- 🌍 **Multi-Country Support**: 206+ countries with eligibility checking
-- 💳 **Paytriot Payment Integration**: Secure payment processing with 3D Secure
-- 📧 **Email Notifications**: Automated application confirmations via SendGrid
-- 🛡️ **Travel Insurance**: Integrated insurance marketplace
-- 👨‍💼 **Admin Dashboard**: Comprehensive application management
-- 💬 **Live Chat Support**: Real-time customer support system
-- 🌐 **Multi-Language**: English, Turkish, French, German, Spanish, Arabic
+- ✅ **Çoklu Ülke Desteği**: 206+ ülke ile otomatik vize senaryoları
+- 💳 **Tazapay Ödeme**: Güvenli ödeme işleme sistemi
+- 🏥 **Seyahat Sigortası**: Entegre sigorta satış platformu
+- 💬 **Canlı Destek**: Real-time chat sistemi
+- 📧 **Email Bildirimleri**: SendGrid ile otomatik emailler
+- 🔒 **Güvenli Session**: Express session yönetimi
+- 📱 **Responsive Tasarım**: Mobil uyumlu modern UI
+- 🌍 **Çoklu Dil**: İngilizce, Türkçe ve daha fazlası
 
-## 🚀 Quick Start
+## 🚀 Hızlı Başlangıç (Replit)
 
-### Option 1: Import to Replit (Recommended)
+### 1. GitHub'dan Replit'e Import
 
-1. **Fork/Clone this repository to GitHub**
-2. **Import to Replit:**
-   - Go to [Replit](https://replit.com)
-   - Click "+ Create Repl"
-   - Select "Import from GitHub"
-   - Choose this repository
-   - Click "Import"
+1. Bu repository'yi GitHub hesabınıza fork/clone edin
+2. [Replit](https://replit.com)'te yeni Repl oluşturun
+3. "Import from GitHub" seçeneğini kullanın
+4. Repository'nizi seçin ve import edin
 
-3. **Setup Database:**
-   ```bash
-   # In Replit Shell:
-   psql $DATABASE_URL < database_backup.sql
-   ```
+### 2. Database Kurulumu
 
-4. **Configure Secrets:**
-   - Go to Tools → Secrets
-   - Add all variables from `SECRETS_LIST.md`
-   - See `.env.example` for format
-
-5. **Run:**
-   ```bash
-   npm install
-   npm run dev
-   ```
-
-### Option 2: Local/VPS Deployment
+Replit otomatik olarak PostgreSQL veritabanı sağlar:
 
 ```bash
-# Clone repository
-git clone https://github.com/gystndmr/GETVISA.git
-cd GETVISA
+# Replit Shell'de çalıştırın:
+npm run db:push
+```
 
-# Install dependencies
-npm install
+### 3. Environment Variables
 
-# Setup environment
-cp .env.example .env
-# Edit .env with your credentials
+Replit Secrets'a (🔐 Tools > Secrets) şu değişkenleri ekleyin:
 
-# Import database
-psql $DATABASE_URL < database_backup.sql
+**Zorunlu:**
+```bash
+DATABASE_URL=<replit-otomatik-saglar>
+TAZAPAY_API_KEY=your_api_key
+TAZAPAY_API_SECRET=your_api_secret
+SESSION_SECRET=<random-string>
+```
 
-# Run development
+**Opsiyonel:**
+```bash
+SENDGRID_API_KEY=SG.xxx
+VITE_GA_MEASUREMENT_ID=G-xxx
+```
+
+Detaylar için: [.env.example](.env.example) ve [SETUP_GUIDE.md](SETUP_GUIDE.md)
+
+### 4. Başlangıç Verileri (Opsiyonel)
+
+```bash
+# Ülkeler ve sigorta ürünlerini ekle
+tsx server/database-seed.ts
+```
+
+### 5. Uygulamayı Çalıştır
+
+Replit'te "Run" butonuna tıklayın veya:
+
+```bash
+npm run dev
+```
+
+## 📁 Proje Yapısı
+
+```
+├── client/              # Frontend (React + Vite)
+│   ├── src/
+│   │   ├── pages/      # Sayfa bileşenleri
+│   │   ├── components/ # UI bileşenleri (shadcn/ui)
+│   │   ├── lib/        # Utilities
+│   │   └── contexts/   # React contexts (Language, etc.)
+│
+├── server/             # Backend (Express)
+│   ├── routes.ts       # API endpoints
+│   ├── storage.ts      # Database operations
+│   ├── db.ts          # Drizzle ORM connection
+│   ├── database-seed.ts # Initial data seeder
+│   └── index.ts        # Server entry
+│
+├── shared/             # Shared types
+│   └── schema.ts       # Drizzle ORM schema (DB models)
+│
+├── .env.example        # Environment template
+├── SETUP_GUIDE.md     # Detaylı kurulum rehberi
+└── drizzle.config.ts   # Drizzle ORM config
+```
+
+## 🛠️ Teknoloji Stack
+
+### Frontend
+- **React 18** - UI framework
+- **TypeScript** - Type safety
+- **Vite** - Build tool
+- **Tailwind CSS** - Styling
+- **shadcn/ui** - UI components
+- **TanStack Query** - Data fetching
+- **Wouter** - Routing
+
+### Backend
+- **Node.js** - Runtime
+- **Express** - Web framework
+- **TypeScript** - Type safety
+- **Drizzle ORM** - Database ORM
+- **PostgreSQL** - Database
+- **Tazapay** - Payment gateway
+- **SendGrid** - Email service
+
+## 📚 Önemli Dosyalar
+
+| Dosya | Açıklama |
+|-------|----------|
+| `SETUP_GUIDE.md` | Detaylı kurulum talimatları |
+| `.env.example` | Environment değişkenleri şablonu |
+| `shared/schema.ts` | Database şeması ve modeller |
+| `server/database-seed.ts` | Başlangıç verileri script |
+| `restore-vize-site.sh` | Vize sitesini geri yükleme |
+
+## 🗄️ Database Şeması
+
+Proje şu tabloları kullanır:
+
+- **countries** - Ülke bilgileri ve vize kuralları (scenario, fees, etc.)
+- **applications** - E-vize başvuruları
+- **insurance_products** - Sigorta ürün kataloğu
+- **insurance_applications** - Sigorta başvuruları
+- **chat_messages** - Canlı destek mesajları
+
+Schema detayları: [shared/schema.ts](shared/schema.ts)
+
+## 🔐 API Anahtarları
+
+### 1. Tazapay (Zorunlu - Ödeme)
+- Kayıt: https://tazapay.com
+- Sandbox: Test için
+- Production: Canlı ödemeler için
+
+### 2. SendGrid (Opsiyonel - Email)
+- Kayıt: https://sendgrid.com
+- Email gönderimi için API key
+
+### 3. Google Analytics (Opsiyonel - Analytics)
+- Measurement ID gerekli
+
+## 🚢 Production Deployment
+
+### Replit'te Yayınlama:
+
+1. Replit'te **Deploy** sekmesini açın
+2. "Deploy" butonuna tıklayın
+3. Custom domain ekleyin (opsiyonel)
+4. Production secrets'ı güncelleyin:
+
+```bash
+NODE_ENV=production
+TAZAPAY_BASE_URL=https://service.tazapay.com  # Production URL
+```
+
+### Production Checklist:
+
+- [ ] Tazapay production API keys
+- [ ] SendGrid verified sender email
+- [ ] Database backup stratejisi
+- [ ] SSL certificate (Replit otomatik)
+- [ ] Google Analytics setup
+- [ ] Error monitoring/logging
+- [ ] Performance optimization
+
+## 🧪 Development Commands
+
+```bash
+# Development modda çalıştır
 npm run dev
 
-# Or build for production
+# TypeScript type checking
+npm run check
+
+# Database schema push
+npm run db:push
+
+# Database seed (başlangıç verileri)
+tsx server/database-seed.ts
+
+# Production build
 npm run build
 npm start
 ```
 
-## 📦 What's Included
+## 🐛 Sorun Giderme
 
-### Code
-- ✅ Complete React + TypeScript frontend
-- ✅ Express.js backend with PostgreSQL
-- ✅ Payment gateway integration (Paytriot)
-- ✅ Email system (SendGrid)
-- ✅ Admin panel with authentication
-- ✅ Live chat system
-
-### Database
-- ✅ Full schema export (`database_backup.sql`)
-- ✅ 206 countries with e-visa eligibility
-- ✅ Application management tables
-- ✅ Insurance products
-- ✅ Chat messages
-
-### Documentation
-- ✅ Complete deployment guide (`DEPLOYMENT_GUIDE.md`)
-- ✅ Environment setup instructions (`SECRETS_LIST.md`)
-- ✅ Environment template (`.env.example`)
-
-## 🔐 Required Environment Variables
-
-See `SECRETS_LIST.md` for complete list. Key variables:
-
-```env
-DATABASE_URL              # PostgreSQL connection
-PAYTRIOT_GATEWAY_URL     # Payment gateway
-PAYTRIOT_MERCHANT_ID     # Merchant ID
-PAYTRIOT_SIGNATURE_KEY   # Signature key
-CALLBACK_URL             # Payment callback
-RETURN_URL               # Success redirect
-```
-
-## 🗄️ Database Schema
-
-### Main Tables:
-- `countries` - Country eligibility data
-- `applications` - Visa applications
-- `insurance_applications` - Insurance purchases
-- `chat_messages` - Support messages
-
-### Import Instructions:
+### Database Bağlantı Hatası
 ```bash
-# Restore complete database
-psql $DATABASE_URL < database_backup.sql
+# URL'i kontrol et
+echo $DATABASE_URL
 
-# Or run migrations
+# Schema'yı zorla push et
 npm run db:push --force
 ```
 
-## 👨‍💼 Admin Access
-
-- **URL:** `https://your-domain.com/admin`
-- **Default Password:** `admin123`
-- **⚠️ Change immediately after first login!**
-
-### Admin Features:
-- View all applications (visa & insurance)
-- Search and filter applications
-- Send email notifications
-- Live chat support
-- Statistics dashboard
-- Application status management
-
-## 💳 Payment Configuration
-
-### Paytriot Setup:
-1. Get merchant credentials from Paytriot
-2. Add to environment variables:
-   ```
-   PAYTRIOT_MERCHANT_ID
-   PAYTRIOT_SIGNATURE_KEY
-   PAYTRIOT_GATEWAY_URL
-   ```
-3. Update callback URLs:
-   ```
-   CALLBACK_URL=https://your-domain.com/api/paytriot/callback
-   RETURN_URL=https://your-domain.com/payment-success
-   ```
-
-### 3D Secure:
-- Automatically enabled
-- Handles ACS authentication
-- Redirects after verification
-
-## 🧪 Testing
-
-### Run Development Server:
+### Port Kullanımda Hatası
 ```bash
+# Eski process'leri temizle
+pkill -f "tsx server/index.ts"
+
+# Yeniden başlat
 npm run dev
-# Visit http://localhost:5000
 ```
 
-### Test Checklist:
-- [ ] Homepage loads correctly
-- [ ] Country selection works
-- [ ] Visa application form submits
-- [ ] Payment processing completes
-- [ ] 3DS authentication works
-- [ ] Admin panel accessible
-- [ ] Email notifications send
-- [ ] Chat system functional
-
-## 📁 Project Structure
-
-```
-├── client/              # React frontend
-│   ├── src/
-│   │   ├── components/  # Reusable components
-│   │   ├── pages/       # Page components
-│   │   └── lib/         # Utilities
-├── server/              # Express backend
-│   ├── paytriot/        # Payment integration
-│   ├── routes.ts        # API routes
-│   └── storage.ts       # Database layer
-├── shared/              # Shared types
-│   └── schema.ts        # Database schema
-├── database_backup.sql  # Full database export
-├── .env.example         # Environment template
-└── DEPLOYMENT_GUIDE.md  # Setup instructions
-```
-
-## 🛠️ Tech Stack
-
-### Frontend:
-- React 18 + TypeScript
-- Wouter (routing)
-- TanStack Query (state)
-- Tailwind CSS + shadcn/ui
-- React Hook Form + Zod
-
-### Backend:
-- Node.js + Express
-- PostgreSQL (Neon)
-- Drizzle ORM
-- Paytriot Payment Gateway
-- SendGrid Email
-
-## 📝 Important Notes
-
-### Security:
-- Never commit `.env` file
-- Change admin password immediately
-- Use HTTPS in production
-- Keep secrets in password manager
-
-### Database:
-- Backup regularly with `pg_dump`
-- Test restore process
-- Monitor disk usage
-
-### Deployment:
-- Use environment variables for configs
-- Test payment in sandbox mode first
-- Monitor application logs
-- Set up error tracking
-
-## 🆘 Troubleshooting
-
-### Database Connection Error:
+### Build Hatası
 ```bash
-echo $DATABASE_URL  # Verify it's set
-psql $DATABASE_URL -c "SELECT 1"  # Test connection
-```
-
-### Payment Errors:
-- Verify Paytriot credentials
-- Check callback URL is accessible
-- Review logs for detailed errors
-
-### Build Errors:
-```bash
-rm -rf node_modules dist
+# Clean install
+rm -rf node_modules package-lock.json
 npm install
-npm run build
 ```
 
-## 📞 Support
+### Environment Variables Hatası
+```bash
+# Replit Secrets'ı kontrol et
+# Zorunlu değişkenlerin hepsinin ekli olduğundan emin olun
+```
 
-- **GitHub Issues:** [Create Issue](https://github.com/gystndmr/GETVISA/issues)
-- **Documentation:** See `DEPLOYMENT_GUIDE.md`
-- **Secrets Setup:** See `SECRETS_LIST.md`
+## 🔄 Site Versiyonları
 
-## 📄 License
+Bu proje iki versiyona sahip:
 
-Proprietary - All rights reserved
+1. **Vize Sitesi** (Ana) - E-vize başvuru sistemi
+2. **Lokmacı Sitesi** (Demo) - Test/demo amaçlı
 
-## 🎉 Ready to Deploy!
+### Vize Sitesine Dönmek için:
 
-Follow `DEPLOYMENT_GUIDE.md` for complete step-by-step instructions.
+```bash
+chmod +x restore-vize-site.sh
+./restore-vize-site.sh
+```
+
+## 📝 Önemli Notlar
+
+⚠️ **Production için:**
+- Mutlaka gerçek API anahtarları kullanın
+- Düzenli database backup alın
+- SSL/HTTPS kullanın (Replit otomatik)
+- Error monitoring ekleyin
+- Rate limiting yapılandırın
+
+📌 **Database Backup:**
+- `database_backup.sql` GitHub'a push edilmez (.gitignore)
+- Bunun yerine `npm run db:push` ve seed script kullanın
+- Production'da düzenli backup stratejisi oluşturun
+
+🔒 **Security:**
+- `.env` dosyası asla commit edilmez
+- API keys Replit Secrets'ta saklanır
+- Session secret güçlü olmalı
+
+## 📄 Lisans
+
+MIT License - Detaylar için LICENSE dosyasına bakın
+
+## 🤝 Katkıda Bulunma
+
+1. Bu repo'yu fork edin
+2. Feature branch oluşturun (`git checkout -b feature/amazing-feature`)
+3. Değişikliklerinizi commit edin (`git commit -m 'Add amazing feature'`)
+4. Branch'inizi push edin (`git push origin feature/amazing-feature`)
+5. Pull Request açın
+
+## 🆘 Destek
+
+Sorun yaşıyorsanız:
+
+1. [SETUP_GUIDE.md](SETUP_GUIDE.md) dosyasını inceleyin
+2. Replit console loglarını kontrol edin
+3. Environment variables'ı doğrulayın
+4. Database bağlantısını test edin
+
+## 📚 Ek Kaynaklar
+
+- [Drizzle ORM Docs](https://orm.drizzle.team/)
+- [Tazapay API Docs](https://tazapay.com/docs)
+- [Replit Docs](https://docs.replit.com/)
+- [shadcn/ui Components](https://ui.shadcn.com/)
 
 ---
 
-**Built with ❤️ for Turkey E-Visa Processing**
+**Proje Durumu:** ✅ Production Ready  
+**Son Güncelleme:** Ekim 2024  
+**Platform:** Replit Optimized
