@@ -2,10 +2,7 @@ import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { LanguageSwitcher } from "./language-switcher";
-import { Star, Menu, X } from "lucide-react";
-import turkeyFlag from "@/assets/turkey-flag_1752583610847.png";
-import turkeyLogo from "@/assets/turkey-logo.png";
-import turkeyFlagCircle from "@/assets/turkey-flag-circle.png";
+import { Menu, X, Phone, MapPin } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 export function Header() {
@@ -14,9 +11,7 @@ export function Header() {
   const { t } = useLanguage();
 
   const navItems = [
-    { href: "/", label: t('header.home') },
-    { href: "/application", label: t('header.application') },
-    { href: "/status", label: t('header.status') },
+    { href: "/", label: "Ana Sayfa" },
   ];
 
   return (
@@ -25,12 +20,10 @@ export function Header() {
         <div className="flex justify-between items-center py-4">
           <div className="flex items-center space-x-4">
             <Link href="/" className="flex items-center space-x-3">
-              <div className="w-12 h-12 shadow-sm">
-                <img src={turkeyFlagCircle} alt="Turkey Flag" className="w-full h-full object-contain" />
-              </div>
+              <div className="text-4xl">🍯</div>
               <div className="flex flex-col">
-                <div className="text-xl font-bold text-neutral-800">{t('header.site.title')}</div>
-                <div className="text-xs text-neutral-600">{t('header.site.subtitle')}</div>
+                <div className="text-xl font-bold text-orange-600">Seyyar Lokmacı</div>
+                <div className="text-xs text-neutral-600">Taze & Sıcak Lokma</div>
               </div>
             </Link>
           </div>
@@ -41,8 +34,8 @@ export function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`text-sm font-medium transition-colors hover:text-primary ${
-                  location === item.href ? "text-primary" : "text-neutral-700"
+                className={`text-sm font-medium transition-colors hover:text-orange-600 ${
+                  location === item.href ? "text-orange-600" : "text-neutral-700"
                 }`}
               >
                 {item.label}
@@ -51,7 +44,10 @@ export function Header() {
           </nav>
 
           <div className="flex items-center space-x-4">
-            <LanguageSwitcher />
+            <a href="tel:05370625550" className="hidden md:flex items-center gap-2 text-orange-600 font-semibold">
+              <Phone className="h-4 w-4" />
+              05370625550
+            </a>
             
             {/* Mobile menu button */}
             <Button
@@ -78,14 +74,18 @@ export function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`block py-2 text-sm font-medium transition-colors hover:text-primary ${
-                  location === item.href ? "text-primary" : "text-neutral-700"
+                className={`block py-2 text-sm font-medium transition-colors hover:text-orange-600 ${
+                  location === item.href ? "text-orange-600" : "text-neutral-700"
                 }`}
                 onClick={() => setMobileMenuOpen(false)}
               >
                 {item.label}
               </Link>
             ))}
+            <a href="tel:05370625550" className="flex items-center gap-2 py-2 text-sm font-semibold text-orange-600">
+              <Phone className="h-4 w-4" />
+              05370625550
+            </a>
           </nav>
         </div>
       )}
